@@ -13,7 +13,7 @@ class TheaterService {
 
         fun getPrice(row: Int, num: Int): BigDecimal {
             return when {
-                row >= 14 -> BigDecimal("14.50")
+                row >= 14 -> BigDecimal(14.50)
                 num <= 3 || num >= 34 -> BigDecimal("16.50")
                 row == 1 -> BigDecimal("21.00")
                 else -> BigDecimal("18.00")
