@@ -53,7 +53,7 @@ mvn -version
 Klona projektet från GitHub: 
 
 ```bash
-git clone <DIN-GITHUB-URL>: https://github.com/p-hang/Kotlin_SpringBoot_och_JPA.git
+git clone <[](https://github.com/p-hang/Kotlin_SpringBoot_och_JPA.git)>)
 ```
 
 Gå till projektmappen:
