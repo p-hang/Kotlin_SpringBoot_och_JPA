@@ -13,7 +13,7 @@ class TheaterService {
 
         fun getPrice(row: Int, num: Int): BigDecimal {
             return when {
-                row >= 14 -> BigDecimal(14.50)
+                row >= 14 -> BigDecimal("14.50")
                 num <= 3 || num >= 34 -> BigDecimal("16.50")
                 row == 1 -> BigDecimal("21.00")
                 else -> BigDecimal("18.00")
@@ -35,7 +35,7 @@ class TheaterService {
             for (num in 1..36) {
 
                 val seat = Seat(
-                    row = ('A' + row - 1),
+                    seatRow = 'A' + row - 1,
                     num = num,
                     price = getPrice(row, num),
                     description = getDescription(row, num)
@@ -49,7 +49,11 @@ class TheaterService {
     fun find(num: Int, row: Char): Seat? {
 
         return seats.find {
-            it.num == num && it.row == row
+            it.num == num && it.seatRow == row
         }
+    }
+
+    fun getSeats(): List<Seat> {
+        return seats.toList()
     }
 }
