@@ -1,15 +1,23 @@
 package se.yrgo.theater.domain
 
+import jakarta.persistence.Entity
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+import jakarta.persistence.Id
 import java.math.BigDecimal
 
-data class Seat(
-    val row: Char,
-    val num: Int,
-    val price: BigDecimal,
-    val description: String
-) {
+@Entity
+class Seat(
 
-    override fun toString(): String {
-        return "Seat $row-$num $$price ($description)"
-    }
-}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Long? = null,
+
+    var seatRow: Char,
+
+    var num: Int,
+
+    var price: BigDecimal,
+
+    var description: String
+)
