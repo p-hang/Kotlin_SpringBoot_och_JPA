@@ -50,10 +50,10 @@ mvn -version
 
 ## 4. Hämta projektet
 
-Klona projektet från GitHub: 
+Klona projektet från GitHub: `https://github.com/p-hang/Kotlin_SpringBoot_och_JPA.git`
 
 ```bash
-git clone <[](https://github.com/p-hang/Kotlin_SpringBoot_och_JPA.git)>)
+git clone 
 ```
 
 Gå till projektmappen:
