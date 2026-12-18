@@ -6,13 +6,15 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.PostMapping
 import se.yrgo.theater.CheckAvailabilityBackingBean
+import se.yrgo.theater.data.SeatRepository
 import se.yrgo.theater.services.BookingService
 import se.yrgo.theater.services.TheaterService
 
 @Controller
 class MainController(
     private val theaterService: TheaterService,
-    private val bookingService: BookingService
+    private val bookingService: BookingService,
+    private val seatRepository: SeatRepository
 ) {
 
     @GetMapping("/helloworld")
@@ -21,7 +23,7 @@ class MainController(
     }
 
     @GetMapping("/")
-    fun index(model: Model): String {
+    fun homePage(model: Model): String {
 
         val bean = CheckAvailabilityBackingBean()
 
@@ -32,7 +34,8 @@ class MainController(
 
     @PostMapping("/checkAvailability")
     fun checkAvailability(
-        @ModelAttribute("bean") bean: CheckAvailabilityBackingBean
+        @ModelAttribute("bean") bean: CheckAvailabilityBackingBean,
+        model: Model
     ): String {
 
         val seat = theaterService.find(
@@ -49,12 +52,27 @@ class MainController(
             val isFree = bookingService.isSeatFree(seat)
 
             if (isFree) {
-                bean.result = "Seat ${seat.row}-${seat.num} is available."
+                bean.result = "Seat ${seat.seatRow}-${seat.num} is available."
             } else {
-                bean.result = "Seat ${seat.row}-${seat.num} is already booked."
+                bean.result = "Seat ${seat.seatRow}-${seat.num} is already booked."
             }
         }
 
+        model.addAttribute("bean", bean)
+
         return "seatBooking"
+    }
+
+    @GetMapping("/bootstrap")
+    fun createInitialData(model: Model): String {
+
+        if (seatRepository.count() == 0L) {
+
+            val seats = theaterService.getSeats()
+
+            seatRepository.saveAll(seats)
+        }
+
+        return homePage(model)
     }
 }
